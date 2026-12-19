@@ -1,32 +1,27 @@
-/* Kontrol Default Konten Akordion */
-.accordion-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease-out;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* Rotasi Ikon Indikator saat FAQ Aktif */
-.faq-header.active .faq-icon {
-  transform: rotate(180deg);
-}
+/* ==========================================================================
+   SolusiJoki.id — gaya khusus di luar utilitas Tailwind
+   Hasil build: assets/css/style.css (npm run build:css)
+   ========================================================================== */
 
-/* Style variables and custom utilities */
 :root {
-  --primary-navy: #0A192F;
-  --success-emerald: #10B981;
+  --primary-navy: #0a192f;
+  --success-emerald: #10b981;
   --slate-gray: #475569;
-  --paper-white: #FFFFFF;
-  --soft-grey: #F8FAFC;
+  --paper-white: #ffffff;
+  --soft-grey: #f8fafc;
   --transition-speed: 0.3s;
 }
 
-/* Base styles and defaults */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   background-color: var(--soft-grey);
   color: var(--primary-navy);
   transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
@@ -58,7 +53,6 @@ body {
   background: #94a3b8;
 }
 
-/* Sleek Dark Mode Transitions */
 .dark body {
   background-color: #0b1524;
   color: #f8fafc;
@@ -66,6 +60,23 @@ body {
 
 .transition-colors-all {
   transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Kontrol Default Konten Akordion */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+}
+
+.accordion-content.open {
+  max-height: 1000px;
+  transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
+}
+
+/* Rotasi Ikon Indikator saat FAQ Aktif */
+.faq-header.active .faq-icon {
+  transform: rotate(180deg);
 }
 
 /* Ambient Shadow */
@@ -100,19 +111,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Accordion transition utility */
-.accordion-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
-}
-
-.accordion-content.open {
-  max-height: 1000px;
-  transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
-}
-
-/* Dynamic floating widget animations */
+/* Animasi ikon mengambang */
 @keyframes float {
   0% {
     transform: translateY(0px);
@@ -139,4 +138,32 @@ body {
 
 .mobile-nav-drawer.open {
   transform: translateX(0);
+}
+
+/* Animasi scroll (Intersection Observer) */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-animate.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .float-animation {
+    animation: none;
+  }
 }

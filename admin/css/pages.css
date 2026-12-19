@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Panel Admin Fase 2 — komponen tambahan
+   Dimuat setelah ../css/style.css dan css/admin.css.
+   Berisi reset kecil agar kelas publik tidak bentrok dengan form admin,
+   plus komponen khusus halaman kelola.
+   ========================================================================== */
+
+/* ---------- Reset bentrok dengan css/style.css publik ---------- */
+.field {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.field:focus,
+.field:focus-within { outline: 0; box-shadow: none; }
+.btn { min-height: 0; line-height: 1.4; }
+.btn-sm { min-height: 0; }
+.btn:hover { transform: none; box-shadow: none; }
+.btn:active { transform: translateY(1px); }
+
+.pengurus-photo-preview,
+.pengurus-photo-empty {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #F1F5F9;
+  color: #94A3B8;
+  overflow: hidden;
+  border: 2px solid #E2E8F0;
+}
+.pengurus-photo-preview .pengurus-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pengurus-photo-empty i { font-size: 48px; }
+.pengurus-admin-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #F1F5F9;
+  color: #94A3B8;
+  font-size: 28px;
+}
+
+.crop-editor {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 8px;
+}
+.crop-editor canvas {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  max-height: 520px;
+  object-fit: contain;
+  cursor: grab;
+  touch-action: none;
+  background: #F1F5F9;
+}
+.crop-editor canvas:active { cursor: grabbing; }
+.crop-tools input[type="range"] { accent-color: #059669; }
+
+.photo-edit-compare {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 86px;
+  margin-right: 8px;
+  vertical-align: top;
+  color: #64748B;
+  font-size: 10px;
+  text-align: center;
+}
+.photo-edit-compare img {
+  width: 86px;
+  height: 86px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #E2E8F0;
+}
+.photo-preview img { object-fit: cover; }
+
+.table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #E1ECEA;
+}
+.table-row:last-child { border-bottom: 0; }
+.table-row span { color: #334155; font-size: 13px; }
+.table-row strong { color: #059669; }
+
+/* ---------- Kepala halaman ---------- */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.page-head h1 { font-size: 21px; color: var(--hijau-gelap); }
+.page-head p { margin-top: 4px; font-size: 13.5px; color: var(--teks-sekunder); max-width: 720px; }
+.page-head .spacer { margin-left: auto; }
+
+.toolbar-note {
+  margin: -4px 0 14px;
+  font-size: 12.5px;
+  color: var(--teks-sekunder);
+  line-height: 1.6;
+}
+
+.kecamatan-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--teks-sekunder);
+  background: #F1F5F9;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+/* ---------- Quick nav dashboard ---------- */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.quick-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--putih);
+  border: 1px solid var(--hijau-line);
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.quick-card:hover {
+  border-color: var(--mint);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.quick-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  color: var(--hijau);
+  background: var(--hijau-soft);
+}
+.quick-card h3 { font-size: 14.5px; color: var(--hijau-gelap); }
+.quick-card p { margin-top: 3px; font-size: 12.5px; line-height: 1.55; color: var(--teks-sekunder); }
+.quick-card .arrow { margin-left: auto; color: var(--mint); font-size: 18px; }
+
+/* ---------- Tabel & aksi ---------- */
+.table-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--hijau-line);
+}
+.table-toolbar .search { position: relative; flex: 1 1 260px; }
+.table-toolbar .search i {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--teks-sekunder);
+}
+.table-toolbar .search input {
+  width: 100%;
+  padding: 9px 12px 9px 36px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  font: inherit;
+  background: var(--putih);
+}
+.table-toolbar select {
+  padding: 9px 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  font: inherit;
+  background: var(--putih);
+}
+.table-toolbar input:focus,
+.table-toolbar select:focus {
+  outline: 0;
+  border-color: var(--hijau);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .12);
+}
+
+.cell-thumb {
+  width: 48px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--hijau-line);
+  background: #F1F5F9;
+}
+
+/* ---------- Daftar tautan berita (Instagram/YouTube/dll.) ---------- */
+.tautan-list { display: grid; gap: 8px; }
+.tautan-list:empty { display: none; }
+.tautan-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.tautan-row select,
+.tautan-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--teks);
+  background: var(--putih);
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+.tautan-row select:focus,
+.tautan-row input:focus {
+  outline: 0;
+  border-color: var(--hijau);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .12);
+}
+.tautan-row input::placeholder { color: #94A3B8; }
+.tautan-hapus { color: var(--merah); }
+.tautan-hapus:hover { background: var(--merah-soft); border-color: #FCA5A5; color: var(--merah); }
+.tautan-tambah { justify-self: start; }
+
+/* ---------- Upload foto ---------- */
+.photo-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px dashed #CBD5E1;
+  border-radius: 12px;
+  background: #F8FAFC;
+}
+.photo-preview {
+  width: 110px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--mint);
+  background: #F1F5F9;
+  border: 1px solid var(--hijau-line);
+}
+.photo-preview[data-frame="16:9"] { aspect-ratio: 16 / 9; }
+.photo-preview[data-frame="4:5"] { aspect-ratio: 4 / 5; }
+.photo-preview[data-frame="3:4"] { aspect-ratio: 3 / 4; }
+.photo-preview[data-frame="1:1"] { aspect-ratio: 1 / 1; }
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-body { min-width: 0; flex: 1 1 auto; display: grid; gap: 7px; }
+.photo-body input[type="file"] { display: none; }
+.photo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.photo-clear:hover:not(:disabled) { background: var(--merah-soft); border-color: #FCA5A5; color: var(--merah); }
+.photo-body input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--teks);
+  background: var(--putih);
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+.photo-body input[type="text"]:focus {
+  outline: 0;
+  border-color: var(--hijau);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .14);
+}
+.photo-meta { font-size: 12px; color: var(--teks-sekunder); line-height: 1.5; }
+.photo-meta.is-ok { color: var(--hijau); }
+.photo-meta.is-error { color: var(--merah); }
+
+/* ---------- Login ---------- */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+  padding: 34px 20px;
+  background:
+    radial-gradient(1000px 500px at 15% -10%, #D1FAE5 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 110%, #DBEAFE 0%, transparent 55%),
+    var(--bg);
+}
+.login-brand img { margin: 0 auto 10px; }
+.login-brand h2 { font-size: 18px; color: var(--hijau-gelap); margin-bottom: 4px; }
+.login-brand p { font-size: 13px; color: var(--teks-sekunder); text-align: center; }
+.login-mode {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 16px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.login-mode.is-live { color: var(--hijau); background: var(--hijau-soft); border: 1px solid var(--mint); }
+.login-mode.is-demo { color: var(--emas-teks); background: var(--emas-soft); border: 1px solid #A7F3D0; }
+.login-warning {
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #FEFCE8;
+  border: 1px solid #A7F3D0;
+  color: #854D0E;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.login-warning code { background: #fff; padding: 1px 5px; border-radius: 5px; }
+
+/* ---------- Pengurus ---------- */
+.group-block { border-top: 1px solid var(--hijau-line); }
+.group-block:first-child { border-top: 0; }
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #F8FAFC;
+}
+.group-head h3 { font-size: 14px; color: var(--hijau-gelap); }
+.group-head .spacer { margin-left: auto; }
+.group-head .pill { text-transform: none; }
+
+/* ---------- Utility ---------- */
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mb-14 { margin-bottom: 14px; }
+.text-small { font-size: 12.5px; color: var(--teks-sekunder); line-height: 1.6; }
+.inline-link { color: var(--hijau); font-weight: 600; }
+.inline-link:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+/* css/style.css menambahkan padding bawah untuk bottom-nav publik. Panel admin
+   tidak memakai bottom-nav, jadi padding itu dinetralkan di layar kecil. */
+@media (max-width: 767px) {
+  body { padding-bottom: 0; }
+}
+
+@media (max-width: 720px) {
+  .page-head h1 { font-size: 19px; }
+  .page-head .spacer { margin-left: 0; }
+  .quick-card { padding: 15px; }
+  .photo-box { align-items: flex-start; }
+  .photo-preview { width: 88px; height: 66px; }
+}
+
+@media (max-width: 520px) {
+  table.data .hide-sm { display: none; }
+  .table-toolbar { padding: 12px; }
+  .photo-box { flex-direction: column; }
+  .photo-preview { width: 100%; height: 150px; }
+  .tautan-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .tautan-row select { grid-column: 1 / -1; }
+}
+
+/* ---------- Tambahan panel TPA ---------- */
+.form-grid { gap: 14px 16px; }
+.form-grid .field { margin-bottom: 0; }
+.field-full { grid-column: 1 / -1; }
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.field-check input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--hijau);
+}
+.field-check > span { font-size: 13.5px; font-weight: 600; color: #334155; }
+.field-check small { flex-basis: 100%; }
+.photo-meta.is-ok { color: var(--hijau); }
+.photo-meta.is-error { color: var(--merah); }
+.icon-btn.is-danger:hover { background: var(--merah-soft); color: var(--merah); }
+.sidebar .sidebar-nav p { pointer-events: none; }

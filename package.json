@@ -1,0 +1,19 @@
+{
+  "name": "solusi-joki-id",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website SolusiJoki.id — Solusi Akademik Profesional & Terpercaya",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --watch",
+    "serve": "python3 -m http.server 8080",
+    "live": "node tools/dev-server.mjs",
+    "dev": "node tools/dev-server.mjs & npm run watch:css",
+    "build:public": "bash scripts/build-public.sh",
+    "build:admin": "bash scripts/build-admin.sh"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "tailwindcss": "^3.4.19"
+  }
+}

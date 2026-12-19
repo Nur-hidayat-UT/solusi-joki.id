@@ -22,35 +22,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "trust-navy": "#0A192F",
-                        "success-emerald": "#10B981",
-                        "slate-gray": "#475569",
-                        "paper-white": "#FFFFFF",
-                        "soft-grey": "#F8FAFC",
-                        "accent-emerald-dark": "#059669",
-                        "navy-light": "#172A45"
-                    },
-                    borderRadius: {
-                        "sm": "0.125rem",
-                        "DEFAULT": "0.25rem",
-                        "md": "0.375rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "2xl": "1rem",
-                        "3xl": "1.5rem"
-                    }
-                }
-            }
-        }
-    </script>
     <script>
         // Prioritaskan mode terang sebagai default bawaan website
         const savedTheme = localStorage.getItem('color-theme');
@@ -60,9 +31,86 @@
             document.documentElement.classList.remove('dark');
         }
     </script>
+    <link rel="icon" type="image/png" href="assets/img/Only-logo-removebg-preview.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
 
+  <body class="overflow-x-hidden antialiased transition-colors-all min-h-screen flex flex-col">
 
-    <div id="navbar-placeholder" class="sticky top-0 z-50"></div>
+    <div class="sticky top-0 z-50">
+<nav
+    class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="index.html"
+            class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-trust-navy dark:text-paper-white">
+            <img src="assets/img/Only-logo-removebg-preview.png" alt="SolusiJoki Logo" class="h-10 w-auto md:h-12 object-contain">
+            <span><span class="text-success-emerald">Solusi</span>Joki<span class="text-success-emerald">.id</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+            <a href="index.html#hero"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Beranda</a>
+            <a href="index.html#layanan-section"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Layanan</a>
+            <a href="index.html#kalkulator-section"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Kalkulator</a>
+            <a href="talents.html"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Tim
+                Joki</a>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-4">
+            <a href="index.html#order-section"
+                class="hidden md:flex bg-success-emerald hover:bg-emerald-600 text-white font-semibold text-sm px-4 py-2 rounded-xl transition-all shadow-sm items-center justify-center">Pesan
+                Sekarang</a>
+
+            <button id="theme-toggle"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors"
+                aria-label="Toggle Theme">
+                <span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+                <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+            </button>
+
+            <button id="menu-toggle"
+                class="md:hidden p-2 rounded-xl text-slate-gray dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                aria-label="Open Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div id="mobile-nav-drawer"
+    class="mobile-nav flex md:hidden fixed inset-y-0 right-0 z-50 w-64 bg-white dark:bg-slate-900 shadow-2xl p-6 flex-col justify-between border-l border-slate-200 dark:border-slate-800 transition-transform duration-300 transform translate-x-full">
+    <div>
+        <div class="flex items-center justify-between mb-8">
+            <span class="flex items-center gap-2 font-extrabold text-lg text-trust-navy dark:text-paper-white">
+                <img src="assets/img/Only-logo-removebg-preview.png" alt="SolusiJoki Logo" class="h-8 w-auto object-contain">
+                <span><span class="text-success-emerald">Solusi</span>Joki</span>
+            </span>
+            <button id="close-menu" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Close Menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a href="index.html#hero"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Beranda</a>
+            <a href="index.html#layanan-section"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Layanan</a>
+            <a href="index.html#kalkulator-section"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Kalkulator</a>
+            <a href="talents.html"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Tim
+                Joki</a>
+        </div>
+    </div>
+    <a href="index.html#order-section"
+        class="mobile-nav-link block text-center bg-success-emerald hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition-colors shadow-md mt-auto">
+        Pesan Sekarang
+    </a>
+</div>
+  </div>
 
     <main class="flex-grow py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -295,7 +343,50 @@
         </div>
     </main>
 
-    <div id="footer-placeholder"></div>
+    <footer
+    class="bg-trust-navy dark:bg-slate-950 text-slate-300 pt-16 pb-8 transition-colors duration-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+            <div>
+                <h3 class="flex items-center gap-2 font-extrabold text-xl text-paper-white tracking-tight mb-4">
+                    <img src="assets/img/Only-logo-removebg-preview.png" alt="SolusiJoki Logo" class="h-10 w-auto object-contain">
+                    <span><span class="text-success-emerald">Solusi</span>Joki.id</span>
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Penyedia layanan pengerjaan tugas akademik berbasis orisinalitas tinggi, pengerjaan cepat, dan
+                    jaminan keamanan data privasi konsumen.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider text-paper-white mb-4">Navigasi Kilat</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <a href="index.html#hero" class="hover:text-success-emerald transition-colors">Beranda</a>
+                    <a href="index.html#layanan-section"
+                        class="hover:text-success-emerald transition-colors">Layanan</a>
+                    <a href="index.html#kalkulator-section"
+                        class="hover:text-success-emerald transition-colors">Kalkulator</a>
+                    <a href="talents.html" class="hover:text-success-emerald transition-colors">Tim Joki</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider text-paper-white mb-4">Kontak Admin</h4>
+                <div class="space-y-3 text-sm text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-success-emerald">chat</span>
+                        <span>WhatsApp: +62 831-5314-5931</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-success-emerald">mail</span>
+                        <span>Email: support@solusijoki.id</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-800/80 pt-6 text-center text-xs text-slate-500">
+            &copy; 2026 SolusiJoki.id. Hak Cipta Dilindungi Undang-Undang.
+        </div>
+    </div>
+</footer>
 
     <div id="portfolio-modal"
         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-all duration-300">
@@ -339,7 +430,10 @@
         </div>
     </div>
 
-    <script src="js/app.js"></script>
+    <script src="assets/js/site.config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>

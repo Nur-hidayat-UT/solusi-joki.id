@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A192F">
+  <title>Panel Admin — Panel Admin SolusiJoki.id</title>
+  <link rel="icon" type="image/png" href="../assets/img/Only-logo-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="bootScreen" class="boot">
+    <img src="../assets/img/Only-logo-removebg-preview.png" alt="" width="56" height="56" style="object-fit:contain">
+    <p>Memuat panel admin…</p>
+  </div>
+
+  <div class="app" id="appRoot" hidden>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu admin"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="view" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1 id="pageTitle">Pengaturan Website</h1>
+            <p id="pageDesc">Atur informasi yang tampil di situs publik, termasuk versi website dan kontak admin.</p>
+          </div>
+          <div class="spacer"></div>
+          <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-square-out" aria-hidden="true"></i> Lihat situs
+          </a>
+        </div>
+
+        <div class="card" style="max-width:760px">
+          <div class="card-head">
+            <h3><i class="ph ph-gear-six" aria-hidden="true"></i> Identitas &amp; Kontak</h3>
+          </div>
+          <div class="card-pad">
+            <p class="form-hint" style="margin:0 0 14px;line-height:1.6">
+              Sementara ini nilai disimpan di <code>assets/js/site.config.js</code>. Setelah Supabase dihubungkan,
+              pengaturan dapat diubah langsung dari halaman ini.
+            </p>
+            <form id="settingsForm" class="form-grid">
+              <label class="field">
+                <span>Versi website</span>
+                <input id="versiWebsite" type="text" maxlength="30" placeholder="1.0.0" value="1.0.0" autocomplete="off" spellcheck="false">
+                <small>Contoh: <code>1.0.0</code> atau <code>1.2.0</code>.</small>
+              </label>
+              <label class="field">
+                <span>Nama website</span>
+                <input id="namaSitus" type="text" value="SolusiJoki.id" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>WhatsApp admin</span>
+                <input id="waAdmin" type="text" value="0831-5314-5931" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>Email admin</span>
+                <input id="emailAdmin" type="email" value="support@solusijoki.id" autocomplete="off">
+              </label>
+              <div class="field-full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px">
+                <button type="submit" class="btn btn-primary">
+                  <i class="ph ph-floppy-disk" aria-hidden="true"></i> Simpan
+                </button>
+                <span id="statusSimpan" class="form-hint" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="js/panel.js"></script>
+  <script>
+    Panel.boot('pengaturan', function () {
+      var form = document.getElementById('settingsForm');
+      var status = document.getElementById('statusSimpan');
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = 'Mode pratinjau: pengaturan akan tersimpan setelah Supabase dihubungkan.';
+        status.style.color = '#047857';
+      });
+    });
+  </script>
+</body>
+</html>

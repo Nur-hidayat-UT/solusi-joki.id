@@ -15,26 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "trust-navy": "#0A192F",
-            "success-emerald": "#10B981",
-            "slate-gray": "#475569",
-            "paper-white": "#FFFFFF",
-            "soft-grey": "#F8FAFC",
-            "accent-emerald-dark": "#059669",
-            "navy-light": "#172A45"
-          }
-        }
-      }
-    }
-  </script>
   <script>
     const savedTheme = localStorage.getItem('color-theme');
     if (savedTheme === 'dark') {
@@ -44,12 +24,86 @@
     }
   </script>
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="assets/img/Only-logo-removebg-preview.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 
 <body class="overflow-x-hidden antialiased transition-colors-all">
 
-  <div id="navbar-placeholder" class="sticky top-0 z-50"></div>
+  <div class="sticky top-0 z-50">
+<nav
+    class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="index.html"
+            class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-trust-navy dark:text-paper-white">
+            <img src="assets/img/Only-logo-removebg-preview.png" alt="SolusiJoki Logo" class="h-10 w-auto md:h-12 object-contain">
+            <span><span class="text-success-emerald">Solusi</span>Joki<span class="text-success-emerald">.id</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+            <a href="index.html#hero"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Beranda</a>
+            <a href="index.html#layanan-section"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Layanan</a>
+            <a href="index.html#kalkulator-section"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Kalkulator</a>
+            <a href="talents.html"
+                class="font-medium text-sm text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors">Tim
+                Joki</a>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-4">
+            <a href="index.html#order-section"
+                class="hidden md:flex bg-success-emerald hover:bg-emerald-600 text-white font-semibold text-sm px-4 py-2 rounded-xl transition-all shadow-sm items-center justify-center">Pesan
+                Sekarang</a>
+
+            <button id="theme-toggle"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-gray dark:text-slate-300 hover:text-success-emerald transition-colors"
+                aria-label="Toggle Theme">
+                <span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+                <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+            </button>
+
+            <button id="menu-toggle"
+                class="md:hidden p-2 rounded-xl text-slate-gray dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                aria-label="Open Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div id="mobile-nav-drawer"
+    class="mobile-nav flex md:hidden fixed inset-y-0 right-0 z-50 w-64 bg-white dark:bg-slate-900 shadow-2xl p-6 flex-col justify-between border-l border-slate-200 dark:border-slate-800 transition-transform duration-300 transform translate-x-full">
+    <div>
+        <div class="flex items-center justify-between mb-8">
+            <span class="flex items-center gap-2 font-extrabold text-lg text-trust-navy dark:text-paper-white">
+                <img src="assets/img/Only-logo-removebg-preview.png" alt="SolusiJoki Logo" class="h-8 w-auto object-contain">
+                <span><span class="text-success-emerald">Solusi</span>Joki</span>
+            </span>
+            <button id="close-menu" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Close Menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a href="index.html#hero"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Beranda</a>
+            <a href="index.html#layanan-section"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Layanan</a>
+            <a href="index.html#kalkulator-section"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Kalkulator</a>
+            <a href="talents.html"
+                class="mobile-nav-link font-medium text-slate-gray dark:text-slate-300 hover:text-success-emerald">Tim
+                Joki</a>
+        </div>
+    </div>
+    <a href="index.html#order-section"
+        class="mobile-nav-link block text-center bg-success-emerald hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition-colors shadow-md mt-auto">
+        Pesan Sekarang
+    </a>
+</div>
+  </div>
 
   <main>
     <!-- Progress Indicator -->
@@ -383,241 +437,56 @@
     </section>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer
+    class="bg-trust-navy dark:bg-slate-950 text-slate-300 pt-16 pb-8 transition-colors duration-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+            <div>
+                <h3 class="flex items-center gap-2 font-extrabold text-xl text-paper-white tracking-tight mb-4">
+                    <img src="assets/img/Only-logo-removebg-preview.png" alt="SolusiJoki Logo" class="h-10 w-auto object-contain">
+                    <span><span class="text-success-emerald">Solusi</span>Joki.id</span>
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Penyedia layanan pengerjaan tugas akademik berbasis orisinalitas tinggi, pengerjaan cepat, dan
+                    jaminan keamanan data privasi konsumen.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider text-paper-white mb-4">Navigasi Kilat</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <a href="index.html#hero" class="hover:text-success-emerald transition-colors">Beranda</a>
+                    <a href="index.html#layanan-section"
+                        class="hover:text-success-emerald transition-colors">Layanan</a>
+                    <a href="index.html#kalkulator-section"
+                        class="hover:text-success-emerald transition-colors">Kalkulator</a>
+                    <a href="talents.html" class="hover:text-success-emerald transition-colors">Tim Joki</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider text-paper-white mb-4">Kontak Admin</h4>
+                <div class="space-y-3 text-sm text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-success-emerald">chat</span>
+                        <span>WhatsApp: +62 831-5314-5931</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-success-emerald">mail</span>
+                        <span>Email: support@solusijoki.id</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-800/80 pt-6 text-center text-xs text-slate-500">
+            &copy; 2026 SolusiJoki.id. Hak Cipta Dilindungi Undang-Undang.
+        </div>
+    </div>
+</footer>
 
-  <script>
-    // Konfigurasi Harga disamakan 100% dengan objek CONFIG di app.js
-    const CONFIG_PRICE = {
-      basePricePerPage: { 'makalah': 6000, 'resume': 5000, 'esai': 7000, 'lainnya': 9000 },
-      levelMultiplier: { 'sma': 0.85, 's1': 1.0, 's2': 1.25 },
-      deadlineMultiplier: { 'standard': 1.0, 'express': 1.15, 'kilat': 1.35 }
-    };
-
-    // Mendapatkan data pesanan dari sessionStorage yang dikirim oleh app.js
-    function loadOrderData() {
-      const orderDataStr = sessionStorage.getItem('orderData');
-      if (!orderDataStr) {
-        alert('Data pemesanan tidak ditemukan. Kembali ke form pemesanan.');
-        window.location.href = 'index.html';
-        return null;
-      }
-
-      try {
-        return JSON.parse(orderDataStr);
-      } catch (e) {
-        console.error('Error parsing order data:', e);
-        window.location.href = 'index.html';
-        return null;
-      }
-    }
-
-    let orderData = loadOrderData();
-    let selectedTiming = 'now';
-    let selectedMethod = null;
-
-    // Pemilihan Timing Pembayaran (Bayar Sekarang / Nanti)
-    function selectPaymentTiming(timing) {
-      selectedTiming = timing;
-      const buttons = document.querySelectorAll('.payment-timing-btn');
-      const infoTitle = document.getElementById('info-title');
-      const infoDesc = document.getElementById('info-desc');
-
-      buttons.forEach(btn => {
-        if (btn.dataset.timing === timing) {
-          btn.classList.remove('border-slate-300', 'dark:border-slate-600', 'text-trust-navy', 'dark:text-paper-white', 'hover:border-success-emerald');
-          btn.classList.add('border-success-emerald', 'bg-success-emerald', 'text-white', 'shadow-lg');
-        } else {
-          btn.classList.remove('border-success-emerald', 'bg-success-emerald', 'text-white', 'shadow-lg');
-          btn.classList.add('border-slate-300', 'dark:border-slate-600', 'text-trust-navy', 'dark:text-paper-white', 'hover:border-success-emerald');
-        }
-      });
-
-      if (timing === 'now') {
-        infoTitle.textContent = '⚡ Pembayaran Langsung';
-        infoDesc.textContent = 'Lakukan pembayaran segera untuk mempercepat proses pengerjaan tugas Anda. Kami akan langsung memulai setelah konfirmasi pembayaran.';
-      } else {
-        infoTitle.textContent = '📅 Pembayaran Nanti';
-        infoDesc.textContent = 'Anda dapat menunda pembayaran hingga tugas selesai. Hubungi admin untuk mengatur jadwal pembayaran yang sesuai.';
-      }
-
-      updateSummary();
-      localStorage.setItem('paymentTiming', timing);
-    }
-
-    // Pemilihan Metode Pembayaran (Dana / BRI)
-    function selectPaymentMethod(method) {
-      selectedMethod = method;
-      const cards = document.querySelectorAll('.payment-method-card');
-
-      cards.forEach(card => {
-        if (card.dataset.method === method) {
-          card.querySelector('div').classList.add('border-success-emerald', 'bg-success-emerald/5');
-          card.querySelector('div').classList.remove('border-slate-200', 'dark:border-slate-700/60');
-        } else {
-          card.querySelector('div').classList.remove('border-success-emerald', 'bg-success-emerald/5');
-          card.querySelector('div').classList.add('border-slate-200', 'dark:border-slate-700/60');
-        }
-      });
-
-      updateSummary();
-      localStorage.setItem('paymentMethod', method);
-    }
-
-    // Fungsi Hitung Estimasi Harga Berdasarkan Sinkronisasi Data index.html
-    function calculateEstimatedPrice() {
-      if (!orderData) return 0;
-
-      const pages = parseInt(orderData.pages, 10) || 1;
-
-      // Normalisasi teks Layanan dari Form index.html (Contoh: "Resume Buku" -> "resume")
-      const rawService = (orderData.service || '').toLowerCase();
-      let serviceKey = 'lainnya';
-      if (rawService.includes('makalah')) serviceKey = 'makalah';
-      if (rawService.includes('resume')) serviceKey = 'resume';
-      if (rawService.includes('esai')) serviceKey = 'esai';
-
-      // Normalisasi teks Jenjang Pendidikan dari Form index.html (Contoh: "SMA / Sederajat" -> "sma")
-      const rawLevel = (orderData.level || '').toLowerCase();
-      let levelKey = 's1';
-      if (rawLevel.includes('sma')) levelKey = 'sma';
-      if (rawLevel.includes('s2')) levelKey = 's2';
-
-      // Penentuan Kategori Deadline
-      let deadlineKey = 'standard';
-      if (orderData.rawDeadline) {
-         const today = new Date();
-         today.setHours(0, 0, 0, 0); 
-         const deadlineDate = new Date(orderData.rawDeadline);
-         const diffTime = deadlineDate - today;
-         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-         
-         if (diffDays <= 1) deadlineKey = 'kilat';
-         else if (diffDays <= 4) deadlineKey = 'express';
-         else deadlineKey = 'standard';
-      }
-
-      // Ambil konstanta harga dasar dan pengali sesuai konfigurasi
-      const basePrice = CONFIG_PRICE.basePricePerPage[serviceKey] || 9000;
-      const levelMultiplier = CONFIG_PRICE.levelMultiplier[levelKey] || 1.0;
-      const deadlineMultiplier = CONFIG_PRICE.deadlineMultiplier[deadlineKey] || 1.0;
-
-      // Rumus Kalkulasi: Harga Dasar * Pengali Jenjang * Pengali Deadline * Jumlah Halaman
-      return Math.round(basePrice * levelMultiplier * deadlineMultiplier * pages);
-    }
-
-    // Memperbarui Komponen Tampilan Ringkasan di Samping Layar
-    function updateSummary() {
-      if (!orderData) return;
-
-      document.getElementById('summary-name').textContent = orderData.name;
-      document.getElementById('summary-service').textContent = orderData.service;
-      document.getElementById('summary-pages').textContent = orderData.pages + ' Hal';
-      document.getElementById('summary-deadline').textContent = orderData.formattedDeadline;
-
-      // Update teks status timing
-      const timingText = selectedTiming === 'now' ? '✓ Bayar Sekarang' : '✓ Bayar Nanti';
-      document.getElementById('timing-text').textContent = timingText;
-      document.getElementById('timing-check').style.opacity = '1';
-
-      // Update teks status metode pembayaran
-      if (selectedMethod) {
-        const methodText = selectedMethod === 'dana' ? '✓ Dana' : '✓ Bank BRI';
-        document.getElementById('method-text').textContent = methodText;
-        document.getElementById('method-check').style.opacity = '1';
-      } else {
-        document.getElementById('method-text').textContent = 'Metode: Pilih terlebih dahulu';
-        document.getElementById('method-check').style.opacity = '0';
-      }
-
-      // Menampilkan hasil kalkulasi harga yang sudah sinkron
-      const finalPrice = calculateEstimatedPrice();
-      document.getElementById('summary-price').textContent = 'Rp ' + finalPrice.toLocaleString('id-ID');
-
-      // Mengaktifkan tombol konfirmasi jika metode bayar sudah dipilih
-      const confirmBtn = document.getElementById('confirm-btn');
-      confirmBtn.disabled = !selectedMethod;
-    }
-
-    // Fungsi Mengirim Rekap Nota via WhatsApp Link API
-    function confirmOrder() {
-      if (!selectedMethod) {
-        alert('Silakan pilih metode pembayaran terlebih dahulu!');
-        return;
-      }
-
-      const estimatedPrice = calculateEstimatedPrice();
-      const estimatedPriceFormatted = 'Rp ' + estimatedPrice.toLocaleString('id-ID');
-
-      const orderSummary = `Halo SolusiJoki.id, saya ingin melanjutkan pembayaran pesanan berikut:
-
-═══════════════════════════════════════
-📋 *RINGKASAN PESANAN*
-═══════════════════════════════════════
-
-👤 *Nama:* ${orderData.name}
-📚 *Layanan:* ${orderData.service}
-📄 *Jumlah Halaman:* ${orderData.pages} halaman
-🎓 *Level Pendidikan:* ${orderData.level}
-📅 *Deadline:* ${orderData.formattedDeadline}
-⏰ *Timing Pembayaran:* ${selectedTiming === 'now' ? 'Bayar Sekarang' : 'Bayar Nanti'}
-
-═══════════════════════════════════════
-💳 *METODE PEMBAYARAN*
-═══════════════════════════════════════
-
-${selectedMethod === 'dana' ? '💰 *Dana (E-Wallet)*\n📱 Nomor: 083153145931' : '🏦 *Bank BRI*\n🔢 Rekening: 4782456127945\n👤 Atas Nama: PT SolusiJoki Indonesia'}
-
-═══════════════════════════════════════
-💰 *TOTAL BIAYA*
-═══════════════════════════════════════
-
-💵 Total Estimasi: ${estimatedPriceFormatted}
-📝 *Catatan: Harga final disesuaikan dengan detail kompleksitas tugas.
-
-═══════════════════════════════════════
-📝 *DETAIL TUGAS*
-═══════════════════════════════════════
-
-${orderData.details || '(Akan dijelaskan lebih mendalam pada chat)'}
-
-═══════════════════════════════════════
-
-Mohon konfirmasi pesanan dan instruksi kelanjutan pembayaran saya. Terima kasih!`;
-
-      const whatsappLink = `https://wa.me/6283153145931?text=${encodeURIComponent(orderSummary)}`;
-      window.open(whatsappLink, '_blank');
-    }
-
-    // Fungsi Salin Clipboard Nomor Rekening/E-wallet
-    function copyToClipboard(evt, elementId) {
-      const element = document.getElementById(elementId);
-      if (!element) return;
-
-      const text = element.value;
-      const button = evt.currentTarget;
-
-      navigator.clipboard.writeText(text).then(() => {
-        const originalHTML = button.innerHTML;
-        button.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span>';
-        button.classList.add('bg-green-600');
-
-        setTimeout(() => {
-          button.innerHTML = originalHTML;
-          button.classList.remove('bg-green-600');
-        }, 2000);
-      }).catch(err => {
-        alert('Gagal menyalin: ' + err);
-      });
-    }
-
-    // Kontrol Dark Mode Switcher sudah ditangani oleh app.js setelah navbar di-load
-
-    // Jalankan inisialisasi default saat halaman termuat penuh
-    window.addEventListener('DOMContentLoaded', () => {
-      selectPaymentTiming('now');
-    });
-  </script>
-  <script src="js/app.js"></script>
+  <script src="assets/js/payment.js"></script>
+<script src="assets/js/site.config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>

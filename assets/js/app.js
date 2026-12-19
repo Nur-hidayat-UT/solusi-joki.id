@@ -5,9 +5,10 @@
  */
 
 // 1. Konfigurasi Global Biaya yang Ramah Kantong Mahasiswa
+const SITE_CONFIG = window.SITE || {};
 const CONFIG = {
-  whatsappNumber: '6283153145931', // Nomor WhatsApp Admin Resmi
-  emailTarget: 'nurhidayatbswdayataka23.2@gmail.com', // Email Sementara
+  whatsappNumber: (SITE_CONFIG.wa && SITE_CONFIG.wa.internasional) || '6283153145931', // Nomor WhatsApp Admin Resmi
+  emailTarget: SITE_CONFIG.emailOrder || 'nurhidayatbswdayataka23.2@gmail.com', // Email Sementara
 
   basePricePerPage: {
     'makalah': 6000,
@@ -29,13 +30,9 @@ const CONFIG = {
   }
 };
 
-// 2. Inisialisasi Aplikasi Saat DOM Siap (Menggunakan Async/Await agar Komponen Terisi Dulu)
-document.addEventListener('DOMContentLoaded', async () => {
-  // Muat komponen HTML eksternal terlebih dahulu ke placeholder masing-masing
-  await loadComponent('navbar-placeholder', 'components/navbar.html');
-  await loadComponent('footer-placeholder', 'components/footer.html');
-
-  // Setelah komponen navbar & footer terpasang di DOM, baru aktifkan fiturnya
+// 2. Inisialisasi Aplikasi Saat DOM Siap
+document.addEventListener('DOMContentLoaded', () => {
+  // Navbar & footer sudah ditulis langsung di HTML (tanpa fetch komponen).
   initThemeToggle();
   initMobileNav();
   initPriceCalculator();
@@ -43,21 +40,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initFaqAccordion();
   initScrollAnimations();
 });
-
-// PERBAIKAN: Fungsi Pemuat Komponen HTML Modular (Fetch Engine)
-async function loadComponent(placeholderId, componentPath) {
-  const placeholder = document.getElementById(placeholderId);
-  if (!placeholder) return; // Lewati jika halaman tidak butuh komponen ini (misal di payment.html)
-
-  try {
-    const response = await fetch(componentPath);
-    if (!response.ok) throw new Error(`Gagal memuat: ${response.statusText}`);
-    const htmlText = await response.text();
-    placeholder.innerHTML = htmlText;
-  } catch (error) {
-    console.error(`Error loading ${componentPath}:`, error);
-  }
-}
 
 /**
  * 3. Manajemen Tema (Light / Dark Mode)
@@ -324,47 +306,12 @@ function initScrollAnimations() {
 }
 
 // =========================================================================
-// TALENT PORTFOLIO DATA GENERATOR (KHAS UNTUK HALAMAN TALENTS.HTML)
+// PORTFOLIO TIM (data cadangan ada di assets/js/data.js → window.TALENT_DATA)
 // =========================================================================
-const TALENT_DATA = {
-  'talent-1': {
-    name: "Nur Hidayat",
-    badge: "IT & Desain Grafis",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-    projects: [
-      "💻 Pengembangan Website Profil Perusahaan menggunakan Vibe Coding dengan AI (Tailwind CSS + JavaScript)",
-      "📊 Pembuatan Laporan Keuangan dan Presentasi Interaktif dengan Microsoft Excel & PowerPoint",
-      "🎨 Desain Brosur Promosi dan Konten Media Sosial menggunakan Canva dan GIMP (Mendapat Respons Positif)",
-      "📝 Penyusunan Dokumentasi Teknis dan Modul Pelatihan Office untuk Karyawan Baru"
-    ]
-  },
-  'talent-2': {
-    name: "Fatimah",
-    badge: "Administrasi & Desain",
-    avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80",
-    projects: [
-      "📄 Penyusunan Laporan Tahunan Perusahaan Lengkap dengan Grafik dan Tabel menggunakan Microsoft Word & Excel",
-      "🎨 Desain Slide Presentasi dan Infografis Visual untuk Seminar Pendidikan Nasional",
-      "📊 Pembuatan Database Sederhana dan Analisis Data Menggunakan Microsoft Excel (VLOOKUP, Pivot Table)",
-      "📑 Penulisan Proposal dan Notulen Rapat Profesional dengan Format Standar Perusahaan"
-    ]
-  },
-  'talent-3': {
-    name: "Yani",
-    badge: "Desain Canva",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&auto=format&fit=crop&q=80",
-    projects: [
-      "🎨 Desain Konten Instagram Feed & Story untuk Brand Fashion Lokal menggunakan Canva (Meningkatkan Engagement 40%)",
-      "📊 Pembuatan Infografis Laporan Data Penjualan dan Presentasi Visual yang Menarik",
-      "🖼️ Desain Brosur, Flyer, dan Poster Event Kampus dengan Canva (Mendapat Juara 1 Lomba Desain)",
-      "📁 Pembuatan Template Presentasi dan Dokumen Branding Perusahaan menggunakan Canva"
-    ]
-  }
-};
-
 function openPortfolio(talentKey) {
   const modal = document.getElementById('portfolio-modal');
-  const data = TALENT_DATA[talentKey];
+  const talentData = window.TALENT_DATA || {};
+  const data = talentData[talentKey];
 
   if (!modal || !data) return;
 

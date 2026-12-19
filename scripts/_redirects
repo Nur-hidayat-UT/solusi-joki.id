@@ -1,0 +1,4 @@
+# Pengalihan URL (Cloudflare Pages _redirects)
+# Tambahkan aturan pengalihan lama → baru di sini bila diperlukan.
+# Contoh:
+# /lama /baru.html 301

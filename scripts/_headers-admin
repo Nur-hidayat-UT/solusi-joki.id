@@ -1,0 +1,16 @@
+# Header panel admin — hanya untuk proyek Cloudflare Pages admin (dist-admin)
+# Halaman panel tidak boleh di-cache agar sesi/logout langsung berlaku.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/assets/js/*
+  Cache-Control: no-cache
+
+/assets/img/*
+  Cache-Control: public, max-age=86400

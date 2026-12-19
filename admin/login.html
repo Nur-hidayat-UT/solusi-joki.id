@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A192F">
+  <title>Masuk Panel Admin — Panel Admin SolusiJoki.id</title>
+  <link rel="icon" type="image/png" href="../assets/img/Only-logo-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="login-page">
+    <div class="login-brand">
+      <img src="../assets/img/Only-logo-removebg-preview.png" alt="Logo SolusiJoki.id" width="76" height="76" style="object-fit:contain">
+      <h2>Panel Admin SolusiJoki.id</h2>
+      <p>Solusi Akademik Profesional &amp; Terpercaya<br>Kelola pesanan dan konten website.</p>
+    </div>
+
+    <form id="loginForm" class="login-card" novalidate>
+      <span id="modeBadge" class="login-mode is-demo">
+        <i class="ph ph-circle-notch" aria-hidden="true"></i> Memeriksa mode…
+      </span>
+
+      <h1>Masuk Panel Admin</h1>
+      <p class="login-sub">Khusus pengelola yang memiliki akses.</p>
+
+      <div id="configWarning" class="login-warning" hidden>
+        <strong>Panel belum terhubung ke Supabase.</strong><br>
+        Isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> di
+        <code>assets/js/supabase-client.js</code>, lalu muat ulang halaman ini.
+      </div>
+
+      <label class="field">
+        <span>Email</span>
+        <input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="username" required>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <span class="pw-wrap">
+          <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" id="togglePw" aria-label="Tampilkan password" aria-pressed="false">
+            <i class="ph ph-eye" aria-hidden="true"></i>
+          </button>
+        </span>
+      </label>
+
+      <p id="loginError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+        <i class="ph ph-sign-in" aria-hidden="true"></i> Masuk
+      </button>
+
+      <a class="login-back" href="../index.html">
+        <i class="ph ph-arrow-left" aria-hidden="true"></i> Kembali ke situs
+      </a>
+    </form>
+  </main>
+
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="js/panel.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var form = document.getElementById('loginForm');
+      var email = document.getElementById('loginEmail');
+      var password = document.getElementById('loginPassword');
+      var errorBox = document.getElementById('loginError');
+      var submitBtn = document.getElementById('loginBtn');
+      var toggle = document.getElementById('togglePw');
+      var modeBadge = document.getElementById('modeBadge');
+      var warning = document.getElementById('configWarning');
+
+      function nextPage() {
+        var raw = new URLSearchParams(location.search).get('next') || 'dashboard.html';
+        return /^(dashboard|pengaturan|kelola-(pesanan|pembayaran|layanan|tim|portofolio|testimoni))\.html$/.test(raw)
+          ? raw : 'dashboard.html';
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = !message;
+      }
+
+      var configured = Panel.isConfigured();
+      modeBadge.className = 'login-mode ' + (configured ? 'is-live' : 'is-demo');
+      modeBadge.innerHTML = configured
+        ? '<i class="ph ph-cloud-check" aria-hidden="true"></i> Supabase aktif'
+        : '<i class="ph ph-warning" aria-hidden="true"></i> Belum terhubung';
+      warning.hidden = configured;
+
+      var params = new URLSearchParams(location.search);
+      if (params.get('error') === 'session') {
+        showError('Sesi berakhir atau tidak dapat diperiksa. Silakan masuk kembali.');
+      }
+
+      Panel.redirectIfLoggedIn();
+
+      toggle.addEventListener('click', function () {
+        var show = password.type === 'password';
+        password.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(show));
+        toggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        toggle.innerHTML = '<i class="ph ' + (show ? 'ph-eye-slash' : 'ph-eye') + '" aria-hidden="true"></i>';
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        showError('');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="ph ph-circle-notch" aria-hidden="true"></i> Memeriksa…';
+
+        Panel.login(email.value, password.value)
+          .then(function () {
+            location.replace(nextPage());
+          })
+          .catch(function (error) {
+            showError(error.message || 'Gagal masuk. Coba lagi.');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="ph ph-sign-in" aria-hidden="true"></i> Masuk';
+            password.focus();
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

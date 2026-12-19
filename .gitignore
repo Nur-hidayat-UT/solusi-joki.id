@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+
+# berkas sementara Office / OnlyOffice / LibreOffice
+.~lock.*
+~$*
+
+# kredensial lokal
+.env
+.env.*
+!.env.example
+
+# hasil build Cloudflare Pages
+dist/
+dist-admin/

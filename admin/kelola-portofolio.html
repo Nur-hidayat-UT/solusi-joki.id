@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A192F">
+  <title>Panel Admin — Panel Admin SolusiJoki.id</title>
+  <link rel="icon" type="image/png" href="../assets/img/Only-logo-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="bootScreen" class="boot">
+    <img src="../assets/img/Only-logo-removebg-preview.png" alt="" width="56" height="56" style="object-fit:contain">
+    <p>Memuat panel admin…</p>
+  </div>
+
+  <div class="app" id="appRoot" hidden>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu admin"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="view" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1 id="pageTitle">Kelola Portofolio</h1>
+            <p id="pageDesc">Kelola riwayat pekerjaan dan proyek yang ditampilkan pada modal portofolio tim.</p>
+          </div>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-primary" id="btnAdd" disabled title="Aktif setelah Supabase dihubungkan">
+            <i class="ph ph-plus" aria-hidden="true"></i> Tambah Proyek
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="table-toolbar">
+            <div class="search">
+              <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+              <input id="searchInput" type="search" placeholder="Cari proyek atau nama tim…">
+            </div>
+            <span class="kecamatan-count" id="countLabel">—</span>
+          </div>
+          <div id="tableHost">
+            <div class="empty" style="padding:44px 20px">
+              <i class="ph ph-briefcase-metal" aria-hidden="true"></i>
+              <p style="margin:10px 0 4px;font-weight:600;color:#334155">Belum ada data</p>
+              <p style="margin:0;font-size:13px">Tabel <code>portofolio</code> akan tampil di sini setelah Supabase dihubungkan.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="js/panel.js"></script>
+  <script>
+    Panel.boot('portofolio', function () {
+      Panel.kelola('portofolio');
+    });
+  </script>
+</body>
+</html>

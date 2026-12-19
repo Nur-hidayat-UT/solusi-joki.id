@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A192F">
+  <title>Panel Admin — Panel Admin SolusiJoki.id</title>
+  <link rel="icon" type="image/png" href="../assets/img/Only-logo-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="bootScreen" class="boot">
+    <img src="../assets/img/Only-logo-removebg-preview.png" alt="" width="56" height="56" style="object-fit:contain">
+    <p>Memuat panel admin…</p>
+  </div>
+
+  <div class="app" id="appRoot" hidden>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu admin"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="view" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1>Selamat datang di Panel Admin</h1>
+            <p>Kelola pesanan, layanan, tim, portofolio, testimoni, dan pengaturan website SolusiJoki.id dari satu tempat.</p>
+          </div>
+          <div class="spacer"></div>
+          <a class="btn btn-primary" href="../index.html" target="_blank" rel="noopener">
+            <i class="ph ph-globe" aria-hidden="true"></i> Buka situs publik
+          </a>
+        </div>
+
+        <section aria-labelledby="ringkasan">
+          <h2 id="ringkasan" class="sr-only">Ringkasan</h2>
+          <div class="stats" id="statGrid">
+            <div class="stat"><div class="stat-top"><i class="ph ph-clipboard-text" aria-hidden="true"></i><span>Total Pesanan</span></div><div class="stat-value">—</div><div class="stat-note">Menunggu Supabase</div></div>
+            <div class="stat"><div class="stat-top"><i class="ph ph-clock" aria-hidden="true"></i><span>Pesanan Baru</span></div><div class="stat-value">—</div><div class="stat-note">Menunggu Supabase</div></div>
+            <div class="stat"><div class="stat-top"><i class="ph ph-briefcase" aria-hidden="true"></i><span>Layanan Aktif</span></div><div class="stat-value">3</div><div class="stat-note">Data lokal sementara</div></div>
+            <div class="stat"><div class="stat-top"><i class="ph ph-users-three" aria-hidden="true"></i><span>Tim Joki</span></div><div class="stat-value">3</div><div class="stat-note">Data lokal sementara</div></div>
+          </div>
+        </section>
+
+        <section class="mt-20" aria-labelledby="aksi">
+          <h2 id="aksi" class="section-title" style="font-size:16px;margin-bottom:12px;color:var(--hijau-gelap)">Aksi cepat</h2>
+          <div class="quick-grid">
+            <a class="quick-card" href="kelola-pesanan.html">
+              <span class="quick-icon"><i class="ph ph-clipboard-text" aria-hidden="true"></i></span>
+              <div>
+                <h3>Kelola Pesanan</h3>
+                <p>Pantau pesanan masuk dari formulir pemesanan situs publik.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="kelola-pembayaran.html">
+              <span class="quick-icon"><i class="ph ph-credit-card" aria-hidden="true"></i></span>
+              <div>
+                <h3>Metode Pembayaran</h3>
+                <p>Atur nomor DANA, rekening BRI, dan instruksi pembayaran.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="kelola-layanan.html">
+              <span class="quick-icon"><i class="ph ph-briefcase" aria-hidden="true"></i></span>
+              <div>
+                <h3>Kelola Layanan</h3>
+                <p>Atur layanan akademik yang tampil di halaman utama.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="kelola-tim.html">
+              <span class="quick-icon"><i class="ph ph-users-three" aria-hidden="true"></i></span>
+              <div>
+                <h3>Tim Joki</h3>
+                <p>Kelola profil dan keahlian tim penulis.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="kelola-portofolio.html">
+              <span class="quick-icon"><i class="ph ph-briefcase-metal" aria-hidden="true"></i></span>
+              <div>
+                <h3>Portofolio</h3>
+                <p>Atur riwayat proyek yang tampil di modal portofolio.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="kelola-testimoni.html">
+              <span class="quick-icon"><i class="ph ph-star" aria-hidden="true"></i></span>
+              <div>
+                <h3>Testimoni</h3>
+                <p>Kelola ulasan pelanggan yang tampil di situs publik.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="pengaturan.html">
+              <span class="quick-icon"><i class="ph ph-gear-six" aria-hidden="true"></i></span>
+              <div>
+                <h3>Pengaturan Website</h3>
+                <p>Atur identitas situs, versi, dan kontak admin.</p>
+              </div>
+              <i class="ph ph-arrow-right arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="js/panel.js"></script>
+  <script>
+    Panel.boot('dashboard');
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# SolusiJoki.id — situs publik boleh diindeks
+User-agent: *
+Allow: /
+
+# Panel admin tidak boleh diindeks
+Disallow: /admin/
+Sitemap: https://solusijoki.id/sitemap.xml
